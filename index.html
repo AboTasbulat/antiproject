@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Премиальный магазин игр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">NEXUS</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Главная</a></li>
+            <li><a href="store.html">Магазин</a></li>
+            <li id="admin-nav" class="hidden"><a href="admin.html">Админ</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="action-btn">🌞</button>
+            <div id="wish-open" class="action-btn">🤍 <span class="badge wish-count">0</span></div>
+            <div id="cart-open" class="action-btn">🛒 <span class="badge cart-count">0</span></div>
+            <div id="user-open" class="action-btn" style="width: auto; padding: 0 15px; border-radius: 12px;">
+                � <span id="user-btn-txt" style="margin-left: 8px; font-size: 0.85rem; font-weight: 700;">Войти</span>
+            </div>
+            <div class="burger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- Global Modals -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <button class="close-modal"
+                style="position:absolute; top:20px; right:20px; background:none; border:none; font-size:2rem; cursor:pointer;">&times;</button>
+
+            <div id="login-box">
+                <h2>С возвращением</h2>
+                <form id="login-form" style="margin-top:20px;">
+                    <label class="label-text">Email</label>
+                    <input type="email" id="login-email" class="input-field" required>
+                    <label class="label-text" style="display:block; margin-top:15px;">Пароль</label>
+                    <input type="password" id="login-pass" class="input-field" required>
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:25px;">Войти</button>
+                </form>
+                <p style="margin-top:20px; font-size:0.9rem;">Нет аккаунта? <span class="switch-auth"
+                        id="to-register">Регистрация</span></p>
+            </div>
+
+            <div id="register-box" class="hidden">
+                <h2>Создать аккаунт</h2>
+                <form id="register-form" style="margin-top:20px;">
+                    <label class="label-text">Имя</label>
+                    <input type="text" id="reg-name" class="input-field" required>
+                    <label class="label-text" style="display:block; margin-top:15px;">Email</label>
+                    <input type="email" id="reg-email" class="input-field" required>
+                    <label class="label-text" style="display:block; margin-top:15px;">Пароль</label>
+                    <input type="password" id="reg-pass" class="input-field" required>
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:25px;">Создать</button>
+                </form>
+                <p style="margin-top:20px; font-size:0.9rem;">Есть аккаунт? <span class="switch-auth"
+                        id="to-login">Войти</span></p>
+            </div>
+
+            <div id="dashboard-box" class="hidden">
+                <h2>Личный кабинет</h2>
+                <div style="background:var(--surface-2); padding:20px; border-radius:15px; margin:20px 0;">
+                    <p id="user-display" style="font-weight:800; font-size:1.2rem;"></p>
+                    <p id="email-display" style="color:var(--text-muted);"></p>
+                </div>
+                <h3>Мои покупки:</h3>
+                <div id="user-orders" style="margin-top:15px; max-height:200px; overflow-y:auto;"></div>
+                <button id="logout-btn" class="btn"
+                    style="width:100%; margin-top:25px; border:1px solid var(--primary); color:var(--primary);">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-detail-modal" class="modal">
+        <div class="modal-content details-modal">
+            <button class="close-modal"
+                style="position:absolute; top:20px; right:20px; z-index:10; background:none; border:none; font-size:2rem; cursor:pointer;">&times;</button>
+            <div id="game-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- Drawers -->
+    <div id="cart-drawer" class="drawer">
+        <div class="drawer-header">
+            <h2>Корзина</h2><button class="close-drawer"
+                style="background:none; border:none; font-size:2rem; cursor:pointer;">&times;</button>
+        </div>
+        <div id="cart-items" class="drawer-content"></div>
+        <div class="drawer-footer">
+            <div style="margin-bottom:20px;">
+                <label class="label-text">Промокод</label>
+                <div style="display:flex; gap:10px; margin-top:5px;">
+                    <input type="text" id="promo-input" class="input-field" placeholder="Введите код"
+                        style="margin-top:0;">
+                    <button id="apply-promo" class="btn btn-primary btn-sm">OK</button>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:20px;">
+                <span>Итого:</span><span id="cart-total">0 ₽</span>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary" style="width:100%;">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div id="wish-drawer" class="drawer">
+        <div class="drawer-header">
+            <h2>Избранное</h2><button class="close-drawer"
+                style="background:none; border:none; font-size:2rem; cursor:pointer;">&times;</button>
+        </div>
+        <div id="wish-items" class="drawer-content"></div>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal"
+                style="position:absolute; top:20px; right:20px; background:none; border:none; font-size:2rem; cursor:pointer;">&times;</button>
+            <h2>Подтверждение заказа</h2>
+            <form id="checkout-form" style="margin-top:25px;">
+                <input type="email" id="check-email" placeholder="Email для получения ключа" class="input-field"
+                    required>
+                <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border);">
+                    <p style="font-weight:800; font-size:1.2rem;">К оплате: <span id="modal-total"
+                            style="color:var(--primary);">0 ₽</span></p>
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:20px;">Купить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <header class="hero container" style="text-align:center; padding-top:180px;">
+        <h1 style="font-size:5rem; line-height:0.9; letter-spacing:-3px;">Игры под любой <br> <span
+                style="color:var(--primary);">вайб и ритм жизни</span></h1>
+        <p style="font-size:1.2rem; color:var(--text-muted); margin: 30px auto 40px; max-width: 700px;">
+            Устал после работы? Нужно отвлечься от учебы? Хочешь хайпануть с друзьями? <br>
+            <strong>NEXUS</strong> — это ключ к твоему идеальному вечеру.
+        </p>
+        <div style="display:flex; justify-content:center; gap:20px;">
+            <a href="store.html" class="btn btn-primary" style="font-size:1.1rem; padding:18px 40px;">В каталог</a>
+        </div>
+    </header>
+
+    <!-- Flash Sale Section -->
+    <section class="container" style="padding: 60px 0;">
+        <div class="curated-banner">
+            <div style="z-index:2; position:relative;">
+                <span
+                    style="background:rgba(255,255,255,0.2); padding:5px 12px; border-radius:30px; font-size:0.8rem; font-weight:800; text-transform:uppercase;">🔥
+                    FLASH SALE ДЛЯ СТУДЕНТОВ</span>
+                <h2 style="margin:15px 0;">Забирай 'Eternal Winds' с -50% по промокоду <span
+                        style="color:#000; background:#fff; padding:0 10px; border-radius:5px;">KORKYT</span></h2>
+                <p>Предложение ограничено. Успей до конца недели!</p>
+            </div>
+            <div
+                style="position:absolute; right: -50px; top: -50px; font-size:15rem; opacity:0.1; transform: rotate(-15deg);">
+                🎮</div>
+        </div>
+    </section>
+
+    <!-- Persona Collections -->
+    <section class="container">
+        <h2 style="font-size:2.5rem; margin-bottom:40px; letter-spacing:-1px;">Готовые подборки</h2>
+        <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="card" style="padding:40px; text-align:center; background:var(--surface-2);">
+                <div style="font-size:3rem; margin-bottom:20px;">👨‍👩‍👧‍👦</div>
+                <h3>Семейный вечер</h3>
+                <p style="color:var(--text-muted); margin:15px 0; font-size:0.9rem;">Игры, в которые можно играть с
+                    семьей после работы. Минимум стресса, максимум эмоций.</p>
+                <button class="btn btn-sm btn-outline filter-mood" data-mood="family"
+                    style="width:100%;">Смотреть</button>
+            </div>
+            <div class="card" style="padding:40px; text-align:center; background:var(--surface-2);">
+                <div style="font-size:3rem; margin-bottom:20px;">🎓</div>
+                <h3>Студенческий релакс</h3>
+                <p style="color:var(--text-muted); margin:15px 0; font-size:0.9rem;">Бюджетные хиты и скидки. То, что
+                    нужно, чтобы разгрузить мозг между лекциями.</p>
+                <button class="btn btn-sm btn-outline filter-mood" data-mood="student"
+                    style="width:100%;">Смотреть</button>
+            </div>
+            <div class="card" style="padding:40px; text-align:center; background:var(--surface-2);">
+                <div style="font-size:3rem; margin-bottom:20px;">🔥</div>
+                <h3>Молодежный хайп</h3>
+                <p style="color:var(--text-muted); margin:15px 0; font-size:0.9rem;">Самые свежие новинки и шутеры, о
+                    которых сейчас говорят все.</p>
+                <button class="btn btn-sm btn-outline filter-mood" data-mood="teen"
+                    style="width:100%;">Смотреть</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast"></div>
+    <script src="main.js"></script>
+</body>
+
+</html>

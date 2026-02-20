@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация | NEXUS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">NEXUS</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="store.html">Магазин</a></li>
+            <li><a href="auth.html" class="active">Аккаунт</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-box" id="login-box">
+        <h2 style="margin-bottom:10px;">С возвращением</h2>
+        <p style="color:var(--text-muted); margin-bottom:30px;">Войдите в свой аккаунт</p>
+        <form id="login-form">
+            <div class="input-group" style="margin-bottom:20px;">
+                <label class="label-text">Email</label>
+                <input type="email" id="login-email" class="input-field" required>
+            </div>
+            <div class="input-group" style="margin-bottom:20px;">
+                <label class="label-text">Пароль</label>
+                <input type="password" id="login-pass" class="input-field" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Войти</button>
+        </form>
+        <div style="margin-top:20px;">
+            <p style="font-size:0.9rem; color:var(--text-muted);">Нет аккаунта? <span class="switch-auth"
+                    id="to-register">Регистрация</span></p>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-top:10px;"><span class="switch-auth"
+                    id="to-forgot">Забыли пароль?</span></p>
+        </div>
+    </div>
+
+    <div class="auth-box hidden" id="register-box">
+        <h2 style="margin-bottom:10px;">Создать аккаунт</h2>
+        <p style="color:var(--text-muted); margin-bottom:30px;">Присоединяйтесь к NEXUS</p>
+        <form id="register-form">
+            <div class="input-group" style="margin-bottom:20px;">
+                <label class="label-text">Имя пользователя</label>
+                <input type="text" id="reg-name" class="input-field" required>
+            </div>
+            <div class="input-group" style="margin-bottom:20px;">
+                <label class="label-text">Email</label>
+                <input type="email" id="reg-email" class="input-field" required>
+            </div>
+            <div class="input-group" style="margin-bottom:20px;">
+                <label class="label-text">Пароль</label>
+                <input type="password" id="reg-pass" class="input-field" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Зарегистрироваться</button>
+        </form>
+        <div style="margin-top:20px;">
+            <p style="font-size:0.9rem; color:var(--text-muted);">Уже есть аккаунт? <span class="switch-auth"
+                    id="to-login">Войти</span></p>
+        </div>
+    </div>
+
+    <div class="auth-box hidden" id="forgot-box">
+        <h2 style="margin-bottom:10px;">Восстановление пароля</h2>
+        <p style="color:var(--text-muted); margin-bottom:30px;">Мы отправим инструкции на ваш email</p>
+        <form id="forgot-form">
+            <div class="input-group" style="margin-bottom:20px;">
+                <label class="label-text">Email</label>
+                <input type="email" id="forgot-email" class="input-field" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Сбросить пароль</button>
+        </form>
+        <div style="margin-top:20px;">
+            <p style="font-size:0.9rem; color:var(--text-muted);"><span class="switch-auth" id="forgot-back">Назад к
+                    входу</span></p>
+        </div>
+    </div>
+
+    <!-- Dashboard (Visible when logged in) -->
+    <div class="profile-card hidden" id="dashboard-box">
+        <h2 style="margin-bottom:20px;">Личный кабинет</h2>
+        <div style="background:var(--surface-2); padding:30px; border-radius:16px;">
+            <p id="user-display" style="font-size:1.2rem; font-weight:700;"></p>
+            <p id="email-display" style="color:var(--text-muted);"></p>
+        </div>
+        <div style="margin-top:30px;">
+            <h3>Ваши покупки</h3>
+            <div id="user-orders" style="margin-top:15px;">
+                <p style="color:var(--text-muted);">У вас пока нет покупок.</p>
+            </div>
+        </div>
+        <button id="logout-btn" class="btn btn-outline"
+            style="margin-top:40px; border:1px solid var(--primary); color:var(--primary);">Выйти из аккаунта</button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="main.js"></script>
+</body>
+
+</html>
